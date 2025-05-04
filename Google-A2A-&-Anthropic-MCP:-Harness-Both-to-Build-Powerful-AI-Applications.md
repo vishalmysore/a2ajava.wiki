@@ -42,6 +42,7 @@ public class MathTutorAgent {
 ```
 Agent Card for A2A: /well-known/agent.json
 When the MathTutorAgent application runs, a2ajava automatically generates an Agent Card, typically available at http://localhost:YOUR_PORT/.well-known/agent.json. This card describes the agent and its capabilities for other A2A agents. For our MathTutorAgent, it might look something like this:
+```
 
 {
   "name": "",
@@ -100,11 +101,12 @@ When the MathTutorAgent application runs, a2ajava automatically generates an Age
     }
   ]
 }
+```
 This JSON output allows other A2A-compliant agents to understand the MathTutorAgent's purpose and the specific actions it can perform.
 
 MCP Tools: /mcp/list-tools
 Simultaneously, a2ajava exposes the @Action-annotated methods as individual tools via the /mcp/list-tools endpoint. This allows other AI systems to discover and use these specific mathematical operations. Here's how the add tool might be represented in the JSON response from this endpoint:
-
+```
 {
   "tools": [
     // ... other tools ...
@@ -144,6 +146,7 @@ Simultaneously, a2ajava exposes the @Action-annotated methods as individual tool
     // ... other tools for subtract and multiply ...
   ]
 }
+```
 As you can see, each @Action translates into a distinct tool with a description and parameter schema, ready to be invoked by other AI systems.
 
 The Dual Power of a2ajava
@@ -159,7 +162,7 @@ Key Benefits of Spring Security in AI Agent Communication
 ✅ AI-Agent Identity Management — Ensure only authorized AI agents can communicate via A2A.
 ✅ Encrypted Data Exchange — Protect sensitive agent interactions using Spring Security’s encryption mechanisms.
 ✅ Audit Logging & Access Control — Maintain visibility and control over AI-powered requests and responses.
-
+```
 @RestController
 @RequestMapping("/mcp/tools")
 public class MCPController {
@@ -176,6 +179,7 @@ public class MCPController {
         return ResponseEntity.ok(a - b);
     }
 }
+```
 📌 AI tools are now restricted to authenticated users using @PreAuthorize("hasRole('USER')").
 
 How This Works Together
@@ -183,6 +187,7 @@ How This Works Together
 Spring Boot + A2A → Enables secure and scalable AI agent interactions.
 Spring Security + MCP Tools → Ensures strict access control while exposing AI functionalities as tools.
 Unified Integration → Provides encrypted messaging, authentication, and logging for AI-driven APIs.
+```
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
@@ -200,5 +205,5 @@ public class SecurityConfig {
     }
 }
 📌 Using JWT authentication ensures only verified AI agents can access sensitive AI functionalities.
-
+```
 By combining A2A & MCP with Spring using a2ajava, developers can build powerful, secure AI-driven microservices that are ready for enterprise applications.
